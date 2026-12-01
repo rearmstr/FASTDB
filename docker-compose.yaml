@@ -352,6 +352,8 @@ services:
         condition: service_started   # TODO : health test for webap
       makeinstall:
         condition: service_completed_successfully
+      postgres-standby:
+        condition: service_healthy
     image: ${DOCKER_ARCHIVE:-ghcr.io/lsstdesc}/fastdb-shell:${DOCKER_VERSION:-test20261120a}
     environment:
       - MONGODB_HOST=mongodb
@@ -472,7 +474,8 @@ services:
       test: netcat -w 1 localhost 5432 || exit 1
       interval: 5s
       timeout: 10s
-      retries: 10
+      retries: 30
+      start_period: 60s
 
 
 volumes:
