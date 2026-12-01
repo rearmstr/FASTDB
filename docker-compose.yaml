@@ -55,6 +55,11 @@ services:
       retries: 10
 
   postgres:
+    depends_on:
+      init-certs:
+        condition: service_completed_successfully
+      create-buckets:
+        condition: service_completed_successfully
     image: ${DOCKER_ARCHIVE:-ghcr.io/lsstdesc}/fastdb-postgres:${DOCKER_VERSION:-test20261120a}
     build:
       context: ./docker/postgres
