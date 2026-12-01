@@ -57,3 +57,9 @@ jobs:
       - name: run test
         run: |
           docker compose run runtests
+
+      - name: Show container logs on failure
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color postgres minio-site1 minio-site2 create-buckets init-certs
