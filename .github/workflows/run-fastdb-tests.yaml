@@ -47,7 +47,11 @@ jobs:
 
       - name: pull images
         run: |
-          docker compose pull kafka-server postgres postgres-standby mongodb mailhog queryrunner shell webap
+          docker compose pull kafka-server postgres mongodb mailhog queryrunner shell webap
+      
+      - name: build standby image
+        run: |
+          docker compose build postgres-standby
 
       - name: unpack test data
         run: |
